@@ -396,6 +396,12 @@
         // Auto-focus input on load
         inputEl.focus();
 
+        // ---------- Load persisted reward on page load ----------
+        fetch('/reward')
+            .then(res => res.json())
+            .then(data => { rewardEl.textContent = data.reward; })
+            .catch(() => {});  // silently fail if server is unreachable
+
         // ---------- Theme toggle ----------
         const themeBtn = document.getElementById('themeBtn');
 

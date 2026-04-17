@@ -20,3 +20,8 @@ dist/
 
 # Claude Code
 .claude/
+
+# Runtime data
+reward.json
+.server.pid
+.server.log

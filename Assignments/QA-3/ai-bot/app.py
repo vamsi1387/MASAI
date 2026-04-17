@@ -86,6 +86,12 @@ async def chat(req: ChatRequest):
     )
 
 
+@app.get("/reward")
+async def get_reward():
+    """Return the current reward score (used by frontend on page load)."""
+    return {"reward": reward}
+
+
 @app.post("/feedback")
 async def feedback(req: FeedbackRequest):
     """Handle thumbs up/down feedback — adjusts the reward score."""
