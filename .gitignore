@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info
+build/
+dist/
+
+# Environment variables (API keys, secrets)
+.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/

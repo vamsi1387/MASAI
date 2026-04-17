@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TinyTutor</title>
+    <style>
+      :root {
+        --bg-1: #eef2ff;
+        --bg-2: #f8fbff;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #667085;
+        --primary: #5b4ef7;
+        --primary-hover: #4c40db;
+        --border: #dde4f5;
+        --result-bg: #f7f9ff;
+        --ring: rgba(91, 78, 247, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        background: radial-gradient(circle at 20% 20%, #dfe7ff 0%, transparent 40%),
+          radial-gradient(circle at 80% 0%, #e5e9ff 0%, transparent 30%),
+          linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 820px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 20px 45px rgba(20, 27, 56, 0.12);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .app::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -90px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(91, 78, 247, 0.16), transparent 70%);
+        pointer-events: none;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+        letter-spacing: -0.03em;
+      }
+
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        font-size: 1.02rem;
+        padding: 14px 16px;
+        border: 1px solid #d4dced;
+        border-radius: 12px;
+        background: #fcfdff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #a5b4fc;
+        box-shadow: 0 0 0 4px var(--ring);
+      }
+
+      button {
+        border: none;
+        border-radius: 12px;
+        padding: 0 22px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(180deg, #675bff 0%, var(--primary) 100%);
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        box-shadow: 0 10px 20px rgba(91, 78, 247, 0.28);
+      }
+
+      button:hover:not(:disabled) {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      button:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      button:disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .result {
+        margin-top: 20px;
+        border: 1px solid #dbe4ff;
+        background: linear-gradient(180deg, #ffffff 0%, var(--result-bg) 100%);
+        border-radius: 14px;
+        padding: 18px;
+        min-height: 96px;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      }
+
+      .hint {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .meta {
+        margin-top: 12px;
+        font-size: 0.86rem;
+        color: #475467;
+        background: #f8faff;
+        border: 1px solid #e5ebff;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .demo-notes {
+        margin-top: 16px;
+        font-size: 0.92rem;
+        color: #344054;
+        background: #fdfdff;
+        border: 1px solid #eaecf5;
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .demo-notes strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .architecture {
+        margin-top: 14px;
+        font-size: 0.92rem;
+        color: #344054;
+        background: #f7f8ff;
+        border: 1px solid #e3e8ff;
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .architecture h2 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .architecture p {
+        margin: 0 0 8px;
+      }
+
+      .architecture p:last-child {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 640px) {
+        .app {
+          padding: 20px;
+        }
+
+        .controls {
+          grid-template-columns: 1fr;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <h1>TinyTutor</h1>
+      <p class="subtitle">
+        Type any complex topic and get a simple explanation for a five-year-old.
+      </p>
+
+      <div class="controls">
+        <input
+          id="topicInput"
+          type="text"
+          placeholder="Example: quantum computing"
+          aria-label="Topic input"
+        />
+        <button id="explainBtn" type="button">Explain It Simply</button>
+      </div>
+
+      <div id="result" class="result"></div>
+      <div id="metaInfo" class="meta" aria-live="polite">
+        API status details will appear here after each request.
+      </div>
+      <p class="hint">Set your API key in the script before using this app.</p>
+      <div class="demo-notes">
+        <strong>What this demo proves</strong>
+        Uses AI-assisted development workflow, sends real Gemini API calls, applies ELI5 prompt engineering, and renders live AI output in a web interface with loading/error states.
+      </div>
+
+      <section class="architecture" aria-label="Architecture explanation">
+        <h2>Explain my architecture</h2>
+        <p><strong>Frontend layer:</strong> A single responsive HTML page contains the UI (topic input, action button, result card, and request status panel).</p>
+        <p><strong>Application layer:</strong> JavaScript reads user input, validates it, builds a structured ELI5 prompt, and controls loading/error/success states.</p>
+        <p><strong>AI integration layer:</strong> The app sends a POST request to Gemini `generateContent`, then parses and renders the model response inside the result card.</p>
+        <p><strong>Resilience:</strong> It handles empty input, missing keys, network failures, and API errors while giving user-friendly feedback and status metadata.</p>
+      </section>
+    </main>
+
+    <script>
+      const API_KEY = "AIzaSyC3okqRZ7MPpEtwjKVGxUaxu51QVEy9ClQ";
+      const endpoint =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+      const topicInput = document.getElementById("topicInput");
+      const explainBtn = document.getElementById("explainBtn");
+      const resultBox = document.getElementById("result");
+      const metaInfo = document.getElementById("metaInfo");
+
+      // Prompt engineering: define style, audience, and output constraints.
+      function buildPrompt(topic) {
+        return [
+          "Role: You are TinyTutor.",
+          "Task: Explain this topic to a 5-year-old:",
+          topic,
+          "Rules:",
+          "- Use very simple words.",
+          "- Keep it under 120 words.",
+          "- Use short sentences.",
+          "- Include one fun real-life example.",
+          "- End with one quick recap sentence.",
+        ].join("\n");
+      }
+
+      async function explainTopic() {
+        const topic = topicInput.value.trim();
+
+        if (!topic) {
+          resultBox.textContent = "Please type a topic first.";
+          metaInfo.textContent = "No request sent (empty topic).";
+          return;
+        }
+
+        if (API_KEY === "YOUR_API_KEY") {
+          resultBox.textContent =
+            "Please replace YOUR_API_KEY with your real Gemini API key.";
+          metaInfo.textContent = "No request sent (missing API key).";
+          return;
+        }
+
+        const originalText = explainBtn.textContent;
+        explainBtn.textContent = "Loading...";
+        explainBtn.disabled = true;
+        resultBox.textContent = "Thinking...";
+
+        const prompt = buildPrompt(topic);
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": API_KEY,
+            },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [{ text: prompt }],
+                },
+              ],
+            }),
+          });
+
+          const rawText = await response.text();
+          let data = null;
+
+          try {
+            data = JSON.parse(rawText);
+          } catch (_jsonError) {
+            // Keep raw text fallback for non-JSON responses.
+          }
+
+          if (!response.ok) {
+            const apiMessage =
+              data?.error?.message ||
+              rawText ||
+              ("API request failed with status " + response.status);
+            metaInfo.textContent =
+              "Request failed | HTTP " +
+              response.status +
+              " | " +
+              (data?.error?.status || "UNKNOWN");
+            throw new Error(apiMessage);
+          }
+
+          const result = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const modelVersion = data?.modelVersion || "gemini-2.0-flash";
+
+          resultBox.textContent =
+            result || "I could not get a response. Please try again.";
+          metaInfo.textContent =
+            "Request success | HTTP " +
+            response.status +
+            " | Model: " +
+            modelVersion;
+        } catch (error) {
+          const message = (error && error.message) || "Unknown error";
+          if (message.toLowerCase().includes("failed to fetch")) {
+            resultBox.textContent =
+              "Network/CORS error: if you opened this file directly, run it with a local server (for example: python3 -m http.server) and then open http://localhost:8000.";
+            metaInfo.textContent = "Request failed | Network/CORS issue";
+          } else {
+            resultBox.textContent = "Error: " + message;
+            if (!metaInfo.textContent.includes("Request failed")) {
+              metaInfo.textContent = "Request failed | API/application error";
+            }
+          }
+          console.error(error);
+        } finally {
+          explainBtn.textContent = originalText;
+          explainBtn.disabled = false;
+        }
+      }
+
+      explainBtn.addEventListener("click", explainTopic);
+      topicInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          explainTopic();
+        }
+      });
+    </script>
+  </body>
+</html>
