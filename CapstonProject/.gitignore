@@ -1,0 +1,14 @@
+# secrets (optional real-endpoint key lives here, never commit it)
+.env
+
+# virtual environment
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+
+# local caches / tooling
+.ipynb_checkpoints/
+.DS_Store
